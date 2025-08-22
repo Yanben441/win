@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <title>登录</title>
+    <meta charset="utf-8">
+    <style>
+      body {
+        background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+        font-family: 'Segoe UI', Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+      #app {
+        max-width: 350px;
+        margin: 80px auto;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        padding: 32px 24px 24px 24px;
+      }
+      h1 {
+        text-align: center;
+        color: #3a7bd5;
+        margin-bottom: 28px;
+        font-weight: 500;
+      }
+      .form-item {
+        margin-bottom: 20px;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 15px;
+      }
+      input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d9e6;
+        border-radius: 6px;
+        font-size: 15px;
+        transition: border-color 0.2s;
+        box-sizing: border-box;
+      }
+      input[type="text"]:focus, input[type="password"]:focus {
+        border-color: #3a7bd5;
+        outline: none;
+      }
+      button[type="submit"] {
+        width: 100%;
+        padding: 12px 0;
+        background: linear-gradient(90deg, #3a7bd5 0%, #00d2ff 100%);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button[type="submit"]:hover {
+        background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+      }
+    </style>
+    <script>
+      function handleLogin(event) {
+        event.preventDefault();
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        if (username === 'ben' && password === '123456') {
+          window.location.href = 'https://www.douyin.com/';
+        } else {
+          alert('用户名或密码错误');
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <h1>用户登录</h1>
+      <form action="" onsubmit="handleLogin(event)">
+        <div class="form-item">
+          <label for="username">用户名</label>
+          <input type="text" id="username" name="username">
+        </div>
+        <div class="form-item">
+          <label for="password">密码</label>
+          <input type="password" id="password" name="password">
+        </div>
+        <button type="submit">登录</button>
+      </form>
+    </div>
+  </body>
+</html>
